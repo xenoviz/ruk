@@ -7,6 +7,16 @@ versioning.
 
 - Build with the Go 1.27.4 toolchain, which fixes GO-2026-6859 in the standard
   library's `net/http` package that `ruk ui` and `ruk update` use.
+- Fix a short-lived managed command, such as the `node --version` runtime
+  probe, occasionally leaving its workspace retained with `RESOURCE_BUSY`.
+  When the command exited before Ruk recorded its identity, the process table
+  no longer listed it, so Ruk could not prove it had led its own process
+  group and failed closed. Ruk now accepts an exited child that it has not yet
+  reaped, but only when that child's own process row shows it led its group
+  and its identity is unchanged.
+- Fix Windows treating an exited process as still running while another
+  program holds a handle to it. Ruk now checks the process object's signaled
+  state on the same handle instead of trusting that it can still be opened.
 
 ## 0.5.2 - 2026-09-26
 
