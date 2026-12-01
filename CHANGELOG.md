@@ -3,6 +3,11 @@
 All notable changes will be documented here. Releases follow semantic
 versioning.
 
+## Unreleased
+
+- Build with the Go 1.27.4 toolchain, which fixes GO-2026-6859 in the standard
+  library's `net/http` package that `ruk ui` and `ruk update` use.
+
 ## 0.5.2 - 2026-09-26
 
 - Fix released workspaces always reinstalling dependencies. The projection
