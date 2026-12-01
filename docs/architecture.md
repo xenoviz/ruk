@@ -197,6 +197,10 @@ release stops and retains the assignment. Leaderless POSIX process groups fail
 closed because their numeric IDs can be reused.
 Command completion bypasses the short-lived identity cache before removing its
 process record, so a recently exited child cannot remain falsely active.
+Windows process inspection also checks the process handle's signal state:
+another open handle may keep an exited process object queryable. A signaled
+process is finished even if its exit code is 259; unknown or access-denied
+observations still fail closed, and dead leaders still require descendant checks.
 Windows registration cleanup terminates the new process tree only with a verified
 leader identity and otherwise retains ownership while descendants remain or the
 leader PID is reused.
@@ -215,7 +219,10 @@ Attached POSIX leaders and descendants are captured with their start identities,
 and each identity is rechecked immediately before signaling, so PID reuse during
 process enumeration also fails closed. An empty or failed identity probe is
 accepted as completion only when an OS liveness check confirms that process no
-longer exists. The workspace tree lock remains held until child registration is
+longer exists. A detached POSIX child that exits before it is described is
+still Ruk's unreaped child, so its PID cannot be reused. Ruk records it only
+when its own process-table row shows it led its group and a second identity
+probe matches the first; otherwise the workspace stays retained. The workspace tree lock remains held until child registration is
 persisted or failed registration cleanup settles, so release cannot recycle the
 worktree during that handoff.
 Interactive shells and `ruk run` children inherit the user's terminal file

@@ -6,7 +6,7 @@ set -euo pipefail
 # Keep this in sync with package.json "packageManager" / "engines".
 BUN_VERSION="1.4.2"
 # Keep this in sync with the toolchain directive in go.mod.
-GO_VERSION="1.27.1"
+GO_VERSION="1.27.4"
 
 export BUN_INSTALL="${BUN_INSTALL:-$HOME/.bun}"
 export PATH="$BUN_INSTALL/bin:/usr/local/go/bin:$PATH"
