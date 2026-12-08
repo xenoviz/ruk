@@ -45,10 +45,10 @@
   },
   "homepage": "https://github.com/xenoviz/ruk#readme",
   "devDependencies": {
-    "@types/node": "22.20.1",
+    "@types/node": "22.20.7",
     "typescript": "7.0.2",
     "vitepress": "1.6.4",
-    "vue": "3.5.43"
+    "vue": "3.5.47"
   },
   "overrides": {
     "vite": "6.4.3"
