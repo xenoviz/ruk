@@ -8,10 +8,10 @@ import { isRecord } from "./lib/types.js";
 const root = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 const pkg = await readPackageJson(root);
 const expectedDevelopmentDependencies = {
-  "@types/node": "22.20.1",
+  "@types/node": "22.20.7",
   typescript: "7.0.2",
   vitepress: "1.6.4",
-  vue: "3.5.43",
+  vue: "3.5.47",
 };
 const nativePackages = {
   "ruk-linux-x64": { name: "@xenoviz/ruk-linux-x64", target: "linux-x64", binary: "native/ruk" },
