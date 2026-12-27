@@ -48,7 +48,7 @@
     "@types/node": "22.20.7",
     "typescript": "7.0.2",
     "vitepress": "1.6.4",
-    "vue": "3.5.47"
+    "vue": "3.5.48"
   },
   "overrides": {
     "vite": "6.4.3"
